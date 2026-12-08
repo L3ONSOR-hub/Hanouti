@@ -1,0 +1,39 @@
+# Environnement reproductible : site PHP/Apache, MySQL et phpMyAdmin.
+# Lancer : docker compose up -d   puis ouvrir http://localhost:8080 (phpMyAdmin : http://localhost:8081)
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    volumes:
+      - ./docker/config.local.php:/var/www/html/config.local.php:ro
+      - uploads:/var/www/html/uploads
+      - factures:/var/www/html/factures
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: hanouti
+      MYSQL_DATABASE: hanouti
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ./database.sql:/docker-entrypoint-initdb.d/1-database.sql:ro
+      - ./seed.sql:/docker-entrypoint-initdb.d/2-seed.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-phanouti"]
+      interval: 5s
+      retries: 20
+  phpmyadmin:
+    image: phpmyadmin:5
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+    depends_on:
+      - db
+volumes:
+  dbdata:
+  uploads:
+  factures:

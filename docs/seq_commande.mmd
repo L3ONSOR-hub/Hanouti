@@ -1,0 +1,27 @@
+sequenceDiagram
+actor C as Client
+participant UI as Site (checkout / payment)
+participant P as Paiement (simulé)
+participant BD as Base de données
+C->>UI: Adresse, ville, téléphone, mode de paiement
+opt paiement en ligne
+  UI->>P: Demande de paiement
+  P-->>UI: Accepté ou refusé
+end
+alt paiement refusé
+  UI-->>C: Rien n'est enregistré, panier conservé
+else paiement accepté ou à la livraison
+  UI->>BD: Début de transaction, verrouillage et vérification du stock
+  alt stock suffisant et enregistrement réussi
+    UI->>BD: Commande, lignes, paiement, livraison, facture
+    UI->>BD: Diminue le stock, vide le panier, notifications
+    UI->>BD: COMMIT
+    UI-->>C: Commande confirmée
+  else stock insuffisant ou erreur
+    UI->>BD: ROLLBACK
+    opt paiement en ligne accepté
+      UI->>P: Remboursement
+    end
+    UI-->>C: Message d'erreur
+  end
+end

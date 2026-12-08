@@ -1,0 +1,11 @@
+# Fichiers jamais servis directement
+<FilesMatch "\.(sql|md|mmd|dot|lock|log|py|json|yml|yaml)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^(config\.local|config|functions|orders_lib|invoice_lib|install_data|worker)\.php$|^_.*\.php$">
+  Require all denied
+</FilesMatch>
+Options -Indexes
+
+# Bibliothèques Composer et factures enregistrées : jamais servies directement
+RedirectMatch 403 ^.*/(vendor|factures)/

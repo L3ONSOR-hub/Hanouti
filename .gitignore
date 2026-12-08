@@ -1,0 +1,8 @@
+config.local.php
+install.lock
+*.sqlite
+*.log
+uploads/*
+!uploads/.htaccess
+!uploads/.gitkeep
+factures/*.pdf

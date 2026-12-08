@@ -1,0 +1,122 @@
+classDiagram
+direction TB
+class User{
+  -int id
+  -string nom
+  -string prenom
+  -string email
+  -string telephone
+  -string adresse
+  -string motDePasseHash
+  -string role  client|admin
+  -bool actif
+  -string resetToken
+  -datetime resetExpiration
+  +sInscrire()
+  +seConnecter()
+  +modifierProfil()
+  +recupererMotDePasse()
+  +modifierRole()
+  +desactiver()
+}
+class Category{
+  -int id
+  -string nom
+  +ajouter()
+  +modifier()
+  +supprimer()
+}
+class Product{
+  -int id
+  -string nom
+  -string description
+  -decimal prix
+  -string image
+  -int stock
+  -int seuilAlerte
+  -bool actif
+  +noteMoyenne()
+  +verifierStock()
+  +archiver()
+}
+class Cart{
+  -int id
+  +ajouterProduit()
+  +modifierQuantite()
+  +supprimerProduit()
+  +calculerTotal()
+}
+class CartItem{
+  -int id
+  -int quantite
+}
+class Order{
+  -int id
+  -datetime dateCommande
+  -decimal total
+  -string statut
+  +valider()
+  +changerStatut()
+  +annuler()
+}
+class OrderItem{
+  -int id
+  -int quantite
+  -decimal prix
+}
+class Payment{
+  -int id
+  -string mode  en_ligne|livraison
+  -datetime datePaiement
+  -decimal montant
+  -string statut
+  -string reference
+  +payer()
+  +rembourser()
+}
+class Delivery{
+  -int id
+  -string adresse
+  -string ville
+  -string telephone
+  -string statut
+  -date datePrevue
+  +avancer()
+}
+class Invoice{
+  -int id
+  -string numero
+  -date dateFacture
+  -string cheminPdf
+  +genererPdf()
+}
+class Review{
+  -int id
+  -int note
+  -string commentaire
+  -datetime created
+  +publier()
+  +supprimer()
+}
+class Notification{
+  -int id
+  -string message
+  -string type
+  -bool lu
+  -datetime created
+  +envoyer()
+  +marquerCommeLue()
+}
+User "1" --> "0..1" Cart : possède
+Cart "1" *-- "0..*" CartItem : contient
+CartItem "0..*" --> "1" Product : concerne
+User "1" --> "0..*" Order : passe
+Order "1" *-- "1..*" OrderItem : contient
+OrderItem "0..*" --> "1" Product : concerne
+Order "1" --> "1" Payment : réglée par
+Order "1" --> "1" Delivery : expédiée par
+Order "1" --> "1" Invoice : facturée par
+Category "0..1" o-- "0..*" Product : regroupe
+User "1" --> "0..*" Review : rédige
+Product "1" --> "0..*" Review : reçoit
+User "1" --> "0..*" Notification : reçoit

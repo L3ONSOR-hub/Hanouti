@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Image produit indisponible">
+  <rect width="800" height="800" fill="#eeece6"/>
+  <circle cx="400" cy="335" r="105" fill="none" stroke="#b99a62" stroke-width="8"/>
+  <path d="M345 335h110M400 280v110" stroke="#b99a62" stroke-width="8" stroke-linecap="round"/>
+  <text x="400" y="520" text-anchor="middle" fill="#211f1b" font-family="Georgia,serif" font-size="62" letter-spacing="10">Hanouti</text>
+  <text x="400" y="570" text-anchor="middle" fill="#927447" font-family="Arial,sans-serif" font-size="30">حانوتي</text>
+</svg>

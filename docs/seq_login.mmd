@@ -1,0 +1,13 @@
+sequenceDiagram
+actor U as Utilisateur
+participant UI as Site (login.php)
+participant BD as Base de données
+U->>UI: Saisit email et mot de passe
+UI->>BD: Recherche l'utilisateur par email
+BD-->>UI: Utilisateur (mot de passe haché)
+alt mot de passe correct
+UI->>UI: Crée la session
+UI-->>U: Redirige vers l'accueil
+else incorrect
+UI-->>U: Message d'erreur
+end
